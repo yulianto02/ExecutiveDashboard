@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_subsidiaries
+    description: "Cleaned subsidiaries dimension table"
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_financials
+    description: "Daily/monthly financials from all subsidiaries"
+    columns:
+      - name: subsidiary_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_subsidiaries')
+              field: id
+      - name: period
+        tests:
+          - not_null
+      - name: revenue
+        tests:
+          - not_null
+
+  - name: stg_operational_kpis
+    description: "Operational KPIs by subsidiary and date"
+    columns:
+      - name: subsidiary_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_subsidiaries')
+              field: id
+      - name: period
+        tests:
+          - not_null
+      - name: kpi_value
+        tests:
+          - not_null

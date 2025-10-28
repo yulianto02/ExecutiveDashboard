@@ -1,0 +1,12 @@
+# requirements.txt
+prefect==2.19.6
+pyyaml
+pandas
+psycopg2-binary
+sqlalchemy
+python-dotenv
+openpyxl        # for reading SAP Excel files
+
+# orchestration/requirements.txt
+# dbt-core
+# dbt-postgres

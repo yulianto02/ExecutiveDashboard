@@ -1,0 +1,87 @@
+[0m09:41:20.005565 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106bf8750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106c15d10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106c163d0>]}
+
+
+============================== 09:41:20.008289 | eda5892b-6ea1-4c94-9630-4fbffe8a3654 ==============================
+[0m09:41:20.008289 [info ] [MainThread]: Running with dbt=1.10.13
+[0m09:41:20.008595 [debug] [MainThread]: running dbt with arguments {'indirect_selection': 'eager', 'partial_parse': 'True', 'debug': 'False', 'write_json': 'True', 'log_format': 'default', 'use_experimental_parser': 'False', 'static_parser': 'True', 'empty': 'None', 'no_print': 'None', 'warn_error': 'None', 'target_path': 'None', 'cache_selected_only': 'False', 'use_colors': 'True', 'invocation_command': 'dbt init holding_co_dbt', 'profiles_dir': '/Users/yuliantonaserudin/.dbt', 'introspect': 'True', 'log_path': 'logs', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'quiet': 'False', 'log_cache_events': 'False'}
+[0m09:41:20.017613 [info ] [MainThread]: Creating dbt configuration folder at /Users/yuliantonaserudin/.dbt
+[0m09:41:20.018537 [debug] [MainThread]: Starter project path: /Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/include/starter_project
+[0m09:41:20.023126 [info ] [MainThread]: 
+Your new dbt project "holding_co_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m09:41:20.023307 [info ] [MainThread]: Setting up your profile.
+[0m11:18:21.207933 [error] [MainThread]: Encountered an error:
+
+[0m11:18:21.275528 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/cli/requires.py", line 178, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/task/init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/task/init.py", line 261, in setup_profile
+    adapter = self.ask_for_adapter_choice()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/task/init.py", line 242, in ask_for_adapter_choice
+    numeric_choice = click.prompt(prompt_msg, type=click.INT)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/click/termui.py", line 168, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/click/termui.py", line 151, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m11:18:21.330188 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 200571.06, "process_in_blocks": "0", "process_kernel_time": 0.200335, "process_mem_max_rss": "118603776", "process_out_blocks": "0", "process_user_time": 0.685498}
+[0m11:18:21.334297 [debug] [MainThread]: Command `dbt init` failed at 11:18:21.333280 after 200571.06 seconds
+[0m11:18:21.344984 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106bf3d10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x100b19550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106c16150>]}
+[0m11:18:21.350002 [debug] [MainThread]: Flushing usage events
+[0m11:18:23.114584 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:05:47.276796 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107baa8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107bba050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107bba850>]}
+
+
+============================== 18:05:47.279971 | 22e0fcc1-bd0f-4545-b789-b98c0115e776 ==============================
+[0m18:05:47.279971 [info ] [MainThread]: Running with dbt=1.10.13
+[0m18:05:47.280283 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'log_path': 'logs', 'version_check': 'True', 'write_json': 'True', 'introspect': 'True', 'use_experimental_parser': 'False', 'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'cache_selected_only': 'False', 'partial_parse': 'True', 'invocation_command': 'dbt init danantara_dwh', 'profiles_dir': '/Users/yuliantonaserudin/.dbt', 'log_cache_events': 'False', 'debug': 'False', 'static_parser': 'True', 'warn_error': 'None', 'empty': 'None', 'log_format': 'default', 'target_path': 'None', 'printer_width': '80', 'fail_fast': 'False', 'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m18:05:47.290682 [debug] [MainThread]: Starter project path: /Users/yuliantonaserudin/anaconda3/lib/python3.11/site-packages/dbt/include/starter_project
+[0m18:05:47.297441 [info ] [MainThread]: 
+Your new dbt project "danantara_dwh" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m18:05:47.297666 [info ] [MainThread]: Setting up your profile.
+[0m18:19:54.592826 [info ] [MainThread]: Profile danantara_dwh written to /Users/yuliantonaserudin/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m18:19:54.636686 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 847.12103, "process_in_blocks": "0", "process_kernel_time": 0.246416, "process_mem_max_rss": "116178944", "process_out_blocks": "0", "process_user_time": 0.62925}
+[0m18:19:54.637819 [debug] [MainThread]: Command `dbt init` succeeded at 18:19:54.637638 after 847.12 seconds
+[0m18:19:54.638994 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1036c97d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107bbaa50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10791fe10>]}
+[0m18:19:54.639844 [debug] [MainThread]: Flushing usage events
+[0m18:19:56.429739 [debug] [MainThread]: An error was encountered while trying to flush usage events

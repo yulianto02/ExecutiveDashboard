@@ -1,0 +1,430 @@
+I would like to create an application where it can take pictures everyday at 9 am in various location and store it in a folder images/locationxx. Then whenever new file is written in the images/locationxx folder the app will take that picture and send it to gpt for analysis.
+the analysis of the picture and the result is displayed in the app.
+
+Create also a professional frontend using react and ant design: desplaying transmission line monitoring application
+the dashboard shows various location in the side bar (or feel free to suggest the best design as you are the world class designer also).
+In the main display could showed tiled pictures of location 1,2, etc with the latest result. it could show also other metrics in the dashboard.
+Please suggest.
+
+Please help me create the file structure, software stack and the overall design for discussion. don't suggest code yet.
+Lets finalize the design and architecture first. I am open for any suggestion or improvement 
+
+
+
+I am applying as an IT head of a holding company. These holding company has several subsidiary.
+I am tasked to create a dashboard to aggregate the overall performance of the holding company.
+by aggregating the financial and operational reporting from the subsidiary. 
+
+For the financial the input could be from SAP or some combination.
+For the operational please suggest/discuss
+
+I would like to have discussion with you. Is there a dataset from kaggle or similar sources where
+I can use these data (several data) to simulate the subsidiaries. Data from diverse set of industry 
+would be good. 
+
+Afterwards I would like to create a dashboard for both financial and operational
+Let's discuss your proposal 
+
+Can you compare which one is better.
+
+/holding_dashboard/
+├── /data/
+│   ├── /raw/                     # Raw Kaggle CSVs or simulated SAP/operational data
+│   │   ├── retail_sales.csv      # Retail subsidiary data
+│   │   ├── manuf_production.csv  # Manufacturing subsidiary data
+│   │   ├── healthcare_ops.csv    # Healthcare subsidiary data
+│   │   ├── tech_stats.csv        # Tech subsidiary data
+│   │   └── energy_metrics.csv    # Energy subsidiary data
+│   ├── /processed/               # Cleaned, transformed data (e.g., CSVs or SQLite DB)
+│   │   ├── aggregated_financial.csv
+│   │   ├── aggregated_operational.csv
+│   │   └── holding_db.sqlite
+├── /src/
+│   ├── /ingestion/               # Scripts for data ingestion and ETL
+│   │   ├── extract.py            # Extract data from CSVs or APIs
+│   │   ├── transform.py          # Clean and normalize data
+│   │   └── load.py               # Load into SQLite/PostgreSQL
+│   ├── /models/                  # Data models and aggregation logic
+│   │   ├── financial_kpis.py     # Calculate financial KPIs (e.g., profit margin)
+│   │   └── operational_kpis.py   # Calculate operational KPIs (e.g., efficiency)
+│   ├── /dashboard/               # Dashboard app code
+│   │   ├── app.py               # Main Dash app
+│   │   ├── /components/         # Reusable UI components
+│   │   │   ├── header.py        # Dashboard header
+│   │   │   ├── financial_tab.py # Financial metrics tab
+│   │   │   └── operational_tab.py # Operational metrics tab
+│   │   └── /assets/             # CSS and static files
+│   │       └── tailwind.css     # Tailwind CSS (via CDN or local)
+├── /notebooks/                   # Jupyter notebooks for EDA
+│   ├── explore_data.ipynb        # Data exploration and validation
+│   └── prototype_kpis.ipynb      # Prototype KPI calculations
+├── /tests/                       # Unit tests for reliability
+│   ├── test_ingestion.py        # Test data extraction
+│   ├── test_transform.py        # Test data transformations
+│   └── test_kpis.py             # Test KPI calculations
+├── /config/
+│   ├── config.yaml              # Configuration (DB credentials, API keys)
+│   └── logging.conf             # Logging configuration
+├── Dockerfile                    # Docker configuration for deployment
+├── requirements.txt              # Python dependencies
+├── README.md                     # Project documentation
+└── run.sh                        # Script to run the app
+
+-----------------------------------------------
+
+
+holding-company-dashboard/
+├── data/                          # Raw & processed data (for reference)
+│   ├── raw/
+│   │   ├── retail/                # Kaggle retail dataset
+│   │   ├── manufacturing/         # Predictive maintenance
+│   │   ├── hospitality/           # Hotel bookings
+│   │   └── ...
+│   └── processed/                 # Cleaned CSVs (optional)
+│
+├── db/                            # Database setup
+│   ├── init/                      # SQL scripts to create schema
+│   │   └── 01_schema.sql
+│   └── docker-compose.yml         # Postgres + pgAdmin
+│
+├── dbt/                           # dbt project (transformation layer)
+│   ├── models/
+│   │   ├── staging/               # Raw table references
+│   │   ├── marts/                 # Business-ready tables
+│   │   │   ├── finance/
+│   │   │   └── operations/
+│   │   └── utils/                 # Macros, helpers
+│   ├── seeds/                     # Small lookup tables (e.g., industry mapping)
+│   ├── dbt_project.yml
+│   └── profiles.yml               # DB connection (use env vars)
+│
+├── ingestion/                     # Python scripts to load data
+│   ├── config.py                  # DB credentials (from .env)
+│   ├── ingest_retail.py
+│   ├── ingest_manufacturing.py
+│   └── ...
+│
+├── orchestration/                 # (Optional) Prefect flows
+│   └── pipeline.py
+│
+├── dashboard/                     # Metabase/Superset config (if customizing)
+│   └── sample_questions.json      # Pre-built dashboard exports
+│
+├── docs/                          # Architecture diagram, KPI definitions
+│   └── kpi_glossary.md
+│
+├── .env                           # Environment variables (DB user/pass, etc.)
+├── requirements.txt               # Python deps
+├── docker-compose.yml             # Full stack: Postgres + Metabase + (optional dbt)
+└── README.md                      # Setup instructions for reviewers
+
+\
+
+
+I have done phase 1. The folder is called DanantaraDashboard.
+
+This is the dataset I am using
+- https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance-classification
+- https://www.kaggle.com/datasets/prachi13/customer-analytics
+- https://www.kaggle.com/datasets/aleckszhukovsky/sap-data-example-project
+- https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+- https://www.kaggle.com/datasets/manjeetsingh/retaildataset
+
+THis is the folder of the dataset in my local mac folder
+
+(base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % tree data
+data
+└── raw
+    ├── hospitality
+    │   ├── hotel.zip
+    │   └── hotel_bookings.csv
+    ├── logistics
+    │   ├── Train.csv
+    │   └── logistics.zip
+    ├── manufacturing
+    │   ├── manufacturing.zip
+    │   └── predictive_maintenance.csv
+    ├── retail
+    │   ├── Features data set.csv
+    │   ├── archive.zip
+    │   ├── sales data-set.csv
+    │   └── stores data-set.csv
+    └── sap_example
+        ├── SAP Extract Report.xlsx
+        └── archive.zip
+
+Start database is done: 
+cd db && docker-compose up -d
+
+(base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % docker ps
+CONTAINER ID   IMAGE            COMMAND                  CREATED      STATUS      PORTS                                         NAMES
+adcd83454bd2   postgres:15      "docker-entrypoint.s…"   4 days ago   Up 4 days   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   db-postgres-1
+baeb90da5786   dpage/pgadmin4   "/entrypoint.sh"         4 days ago   Up 4 days   0.0.0.0:5050->80/tcp, [::]:5050->80/tcp       db-pgadmin-1
+
+
+phase 2:
+1. .env is created
+2. install python deps: can you guide me on this .. should I created new python env first etc. 
+Please guide me on phase 2 
+
+
+I got the following error when running python ingres_retail.py
+
+(dashboard_env) (base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % python ingestion/ingest_retail.py
+Traceback (most recent call last):
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedTable: relation "subsidiaries" does not exist
+LINE 1: SELECT id FROM subsidiaries WHERE name = 'Danantara Retail'
+                       ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/ingestion/ingest_retail.py", line 14, in <module>
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "subsidiaries" does not exist
+LINE 1: SELECT id FROM subsidiaries WHERE name = 'Danantara Retail'
+                       ^
+
+[SQL: SELECT id FROM subsidiaries WHERE name = %(name)s]
+[parameters: {'name': 'Danantara Retail'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+(dashboard_env) (base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % 
+
+
+(base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % psql -h localhost -p 5432 -U admin -d postgres 
+Password for user admin: 
+psql (14.19 (Homebrew), server 15.14 (Debian 15.14-1.pgdg13+1))
+WARNING: psql major version 14, server major version 15.
+         Some psql features might not work.
+Type "help" for help.
+
+postgres=# \l
+                              List of databases
+    Name    | Owner | Encoding |  Collate   |   Ctype    | Access privileges 
+------------+-------+----------+------------+------------+-------------------
+ holding_co | admin | UTF8     | en_US.utf8 | en_US.utf8 | 
+ postgres   | admin | UTF8     | en_US.utf8 | en_US.utf8 | 
+ template0  | admin | UTF8     | en_US.utf8 | en_US.utf8 | =c/admin         +
+            |       |          |            |            | admin=CTc/admin
+ template1  | admin | UTF8     | en_US.utf8 | en_US.utf8 | =c/admin         +
+            |       |          |            |            | admin=CTc/admin
+(4 rows)
+
+postgres=# \d holding_co
+Did not find any relation named "holding_co".
+postgres=# \dt holding_co
+Did not find any relation named "holding_co".
+postgres=# \c holding_co 
+psql (14.19 (Homebrew), server 15.14 (Debian 15.14-1.pgdg13+1))
+WARNING: psql major version 14, server major version 15.
+         Some psql features might not work.
+You are now connected to database "holding_co" as user "admin".
+holding_co=# dt
+holding_co-# \l
+                              List of databases
+    Name    | Owner | Encoding |  Collate   |   Ctype    | Access privileges 
+------------+-------+----------+------------+------------+-------------------
+ holding_co | admin | UTF8     | en_US.utf8 | en_US.utf8 | 
+ postgres   | admin | UTF8     | en_US.utf8 | en_US.utf8 | 
+ template0  | admin | UTF8     | en_US.utf8 | en_US.utf8 | =c/admin         +
+            |       |          |            |            | admin=CTc/admin
+ template1  | admin | UTF8     | en_US.utf8 | en_US.utf8 | =c/admin         +
+            |       |          |            |            | admin=CTc/admin
+(4 rows)
+
+holding_co-# \c postgres
+psql (14.19 (Homebrew), server 15.14 (Debian 15.14-1.pgdg13+1))
+WARNING: psql major version 14, server major version 15.
+         Some psql features might not work.
+You are now connected to database "postgres" as user "admin".
+postgres-# dt
+
+
+This command:
+docker exec -it db-postgres-1 psql -U admin -d holding_co -f /tmp/01_schema.sql
+
+doest not work. So I do create table manually
+
+
+(base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 ~ % docker exec -it db-postgres-1 psql -U admin -d holding_co
+psql (15.14 (Debian 15.14-1.pgdg13+1))
+Type "help" for help.
+
+holding_co=# ls
+holding_co-# ls
+holding_co-# \l
+                                             List of databases
+    Name    | Owner | Encoding |  Collate   |   Ctype    | ICU Locale | Locale Provider | Access privileges 
+------------+-------+----------+------------+------------+------------+-----------------+-------------------
+ holding_co | admin | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | 
+ postgres   | admin | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | 
+ template0  | admin | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =c/admin         +
+            |       |          |            |            |            |                 | admin=CTc/admin
+ template1  | admin | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =c/admin         +
+            |       |          |            |            |            |                 | admin=CTc/admin
+(4 rows)
+
+holding_co-# create table dummy_test(
+holding_co(# id SERIAL PRIMARY KEY,
+holding_co(# name TEXT);
+ERROR:  syntax error at or near "ls"
+LINE 1: ls
+        ^
+holding_co=# CREATE TABLE dummy_test (
+    id SERIAL PRIMARY KEY,
+    name TEXT
+);
+CREATE TABLE
+holding_co=# \dt
+          List of relations
+ Schema |    Name    | Type  | Owner 
+--------+------------+-------+-------
+ public | dummy_test | table | admin
+(1 row)
+
+holding_co=# CREATE TABLE subsidiaries (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  industry TEXT NOT NULL,
+  country TEXT
+);
+
+CREATE TABLE financials (
+  id SERIAL,
+  subsidiary_id INT REFERENCES subsidiaries(id),
+  period DATE,
+  revenue NUMERIC,
+  ebitda NUMERIC
+);
+
+CREATE TABLE operational_kpis (
+  id SERIAL,
+  subsidiary_id INT REFERENCES subsidiaries(id),
+  period DATE,
+  kpi_name TEXT,
+  kpi_value NUMERIC,
+  unit TEXT
+);
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+holding_co=# \dt
+             List of relations
+ Schema |       Name       | Type  | Owner 
+--------+------------------+-------+-------
+ public | dummy_test       | table | admin
+ public | financials       | table | admin
+ public | operational_kpis | table | admin
+ public | subsidiaries     | table | admin
+(4 rows)
+
+holding_co=# DROP TABLE dummy_test;
+DROP TABLE
+holding_co=# \dt
+             List of relations
+ Schema |       Name       | Type  | Owner 
+--------+------------------+-------+-------
+ public | financials       | table | admin
+ public | operational_kpis | table | admin
+ public | subsidiaries     | table | admin
+(3 rows)
+---------------------------------------------
+
+THen run the command. the following error happen:
+
+(dashboard_env) (base) yuliantonaserudin@Yuliantos-MacBook-Pro-M2 DanantaraDashboard % python ingestion/ingest_retail.py
+Traceback (most recent call last):
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.DatetimeFieldOverflow: date/time field value out of range: "13/01/2012"
+LINE 1: ... (1, '12/11/2010', 46124800.83, 4612480.083), (1, '13/01/201...
+                                                             ^
+HINT:  Perhaps you need a different "datestyle" setting.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/ingestion/ingest_retail.py", line 52, in <module>
+    financials[["subsidiary_id", "period", "revenue", "ebitda"]].to_sql(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/core/generic.py", line 3109, in to_sql
+    return sql.to_sql(
+           ^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 2030, in to_sql
+    total_inserted = sql_engine.insert_records(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 1579, in insert_records
+    raise err
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 1570, in insert_records
+    return table.insert(chunksize=chunksize, method=method)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 1121, in insert
+    num_inserted = exec_insert(conn, keys, chunk_iter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/pandas/io/sql.py", line 1029, in _execute_insert_multi
+    result = conn.execute(stmt)
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/yuliantonaserudin/Documents/Coding/DanantaraDashboard/dashboard_env/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.DataError: (psycopg2.errors.DatetimeFieldOverflow) date/time field value out of range: "13/01/2012"
+LINE 1: ... (1, '12/11/2010', 46124800.83, 4612480.083), (1, '13/01/201...
+                                                             ^
+HINT:  Perhaps you need a different "datestyle" setting.
+
+[SQL: INSERT INTO financials (subsidiary_id, period, revenue, ebitda) VALUES (%(subsidiary_id_m0)s, %(period_m0)s, %(revenue_m0)s, %(ebitda_m0)s), (%(subsidiary_id_m1)s, %(period_m1)s, %(revenue_m1)s, %(ebitda_m1)s), (%(subsidiary_id_m2)s, %(period_m2)s, %(revenue_m2)s, %(ebitda_m2)s), (%(subsidiary_id_m3)s, %(period_m3)s, %(revenue_m3)s, %(ebitda_m3)s), (%(subsidiary_id_m4)s, %(period_m4)s, %(revenue_m4)s, %(ebitda_m4)s), (%(subsidiary_id_m5)s, %(period_m5)s, %(revenue_m5)s, %(ebitda_m5)s), (%(subsidiary_id_m6)s, %(period_m6)s, %(revenue_m6)s, %(ebitda_m6)s), (%(subsidiary_id_m7)s, %(period_m7)s, %(revenue_m7)s, %(ebitda_m7)s), (%(subsidiary_id_m8)s, %(period_m8)s, %(revenue_m8)s, %(ebitda_m8)s), (%(subsidiary_id_m9)s, %(period_m9)s, %(revenue_m9)s, %(ebitda_m9)s), (%(subsidiary_id_m10)s, %(period_m10)s, %(revenue_m10)s, %(ebitda_m10)s), (%(subsidiary_id_m11)s, %(period_m11)s, %(revenue_m11)s, %(ebitda_m11)s), (%(subsidiary_id_m12)s, %(period_m12)s, %(revenue_m12)s, %(ebitda_m12)s), (%(subsidiary_id_m13)s, %(period_m13)s, %(revenue_m13)s, %(ebitda_m13)s), (%(subsidiary_id_m14)s, %(period_m14)s, %(revenue_m14)s, %(ebitda_m14)s), (%(subsidiary_id_m15)s, %(period_m15)s, %(revenue_m15)s, %(ebitda_m15)s), (%(subsidiary_id_m16)s, %(period_m16)s, %(revenue_m16)s, %(ebitda_m16)s), (%(subsidiary_id_m17)s, %(period_m17)s, %(revenue_m17)s, %(ebitda_m17)s), (%(subsidiary_id_m18)s, %(period_m18)s, %(revenue_m18)s, %(ebitda_m18)s), (%(subsidiary_id_m19)s, %(period_m19)s, %(revenue_m19)s, %(ebitda_m19)s), (%(subsidiary_id_m20)s, %(period_m20)s, %(revenue_m20)s, %(ebitda_m20)s), (%(subsidiary_id_m21)s, %(period_m21)s, %(revenue_m21)s, %(ebitda_m21)s), (%(subsidiary_id_m22)s, %(period_m22)s, %(revenue_m22)s, %(ebitda_m22)s), (%(subsidiary_id_m23)s, %(period_m23)s, %(revenue_m23)s, %(ebitda_m23)s), (%(subsidiary_id_m24)s, %(period_m24)s, %(revenue_m24)s, %(ebitda_m24)s), (%(subsidiary_id_m25)s, %(period_m25)s, %(revenue_m25)s, %(ebitda_m25)s), (%(subsidiary_id_m26)s, %(period_m26)s, %(revenue_m26)s, %(ebitda_m26)s), (%(subsidiary_id_m27)s, %(period_m27)s, %(revenue_m27)s, %(ebitda_m27)s), (%(subsidiary_id_m28)s, %(period_m28)s, %(revenue_m28)s, %(ebitda_m28)s), (%(subsidiary_id_m29)s, %(period_m29)s, %(revenue_m29)s, %(ebitda_m29)s), (%(subsidiary_id_m30)s, %(period_m30)s, %(revenue_m30)s, %(ebitda_m30)s), (%(subsidiary_id_m31)s, %(period_m31)s, %(revenue_m31)s, %(ebitda_m31)s), (%(subsidiary_id_m32)s, %(period_m32)s, %(revenue_m32)s, %(ebitda_m32)s), (%(subsidiary_id_m33)s, %(period_m33)s, %(revenue_m33)s, %(ebitda_m33)s), (%(subsidiary_id_m34)s, %(period_m34)s, %(revenue_m34)s, %(ebitda_m34)s), (%(subsidiary_id_m35)s, %(period_m35)s, %(revenue_m35)s, %(ebitda_m35)s), (%(subsidiary_id_m36)s, %(period_m36)s, %(revenue_m36)s, %(ebitda_m36)s), (%(subsidiary_id_m37)s, %(period_m37)s, %(revenue_m37)s, %(ebitda_m37)s), (%(subsidiary_id_m38)s, %(period_m38)s, %(revenue_m38)s, %(ebitda_m38)s), (%(subsidiary_id_m39)s, %(period_m39)s, %(revenue_m39)s, %(ebitda_m39)s), (%(subsidiary_id_m40)s, %(period_m40)s, %(revenue_m40)s, %(ebitda_m40)s), (%(subsidiary_id_m41)s, %(period_m41)s, %(revenue_m41)s, %(ebitda_m41)s), (%(subsidiary_id_m42)s, %(period_m42)s, %(revenue_m42)s, %(ebitda_m42)s), (%(subsidiary_id_m43)s, %(period_m43)s, %(revenue_m43)s, %(ebitda_m43)s), (%(subsidiary_id_m44)s, %(period_m44)s, %(revenue_m44)s, %(ebitda_m44)s), (%(subsidiary_id_m45)s, %(period_m45)s, %(revenue_m45)s, %(ebitda_m45)s), (%(subsidiary_id_m46)s, %(period_m46)s, %(revenue_m46)s, %(ebitda_m46)s), (%(subsidiary_id_m47)s, %(period_m47)s, %(revenue_m47)s, %(ebitda_m47)s), (%(subsidiary_id_m48)s, %(period_m48)s, %(revenue_m48)s, %(ebitda_m48)s), (%(subsidiary_id_m49)s, %(period_m49)s, %(revenue_m49)s, %(ebitda_m49)s), (%(subsidiary_id_m50)s, %(period_m50)s, %(revenue_m50)s, %(ebitda_m50)s), (%(subsidiary_id_m51)s, %(period_m51)s, %(revenue_m51)s, %(ebitda_m51)s), (%(subsidiary_id_m52)s, %(period_m52)s, %(revenue_m52)s, %(ebitda_m52)s), (%(subsidiary_id_m53)s, %(period_m53)s, %(revenue_m53)s, %(ebitda_m53)s), (%(subsidiary_id_m54)s, %(period_m54)s, %(revenue_m54)s, %(ebitda_m54)s), (%(subsidiary_id_m55)s, %(period_m55)s, %(revenue_m55)s, %(ebitda_m55)s), (%(subsidiary_id_m56)s, %(period_m56)s, %(revenue_m56)s, %(ebitda_m56)s), (%(subsidiary_id_m57)s, %(period_m57)s, %(revenue_m57)s, %(ebitda_m57)s), (%(subsidiary_id_m58)s, %(period_m58)s, %(revenue_m58)s, %(ebitda_m58)s), (%(subsidiary_id_m59)s, %(period_m59)s, %(revenue_m59)s, %(ebitda_m59)s), (%(subsidiary_id_m60)s, %(period_m60)s, %(revenue_m60)s, %(ebitda_m60)s), (%(subsidiary_id_m61)s, %(period_m61)s, %(revenue_m61)s, %(ebitda_m61)s), (%(subsidiary_id_m62)s, %(period_m62)s, %(revenue_m62)s, %(ebitda_m62)s), (%(subsidiary_id_m63)s, %(period_m63)s, %(revenue_m63)s, %(ebitda_m63)s), (%(subsidiary_id_m64)s, %(period_m64)s, %(revenue_m64)s, %(ebitda_m64)s), (%(subsidiary_id_m65)s, %(period_m65)s, %(revenue_m65)s, %(ebitda_m65)s), (%(subsidiary_id_m66)s, %(period_m66)s, %(revenue_m66)s, %(ebitda_m66)s), (%(subsidiary_id_m67)s, %(period_m67)s, %(revenue_m67)s, %(ebitda_m67)s), (%(subsidiary_id_m68)s, %(period_m68)s, %(revenue_m68)s, %(ebitda_m68)s), (%(subsidiary_id_m69)s, %(period_m69)s, %(revenue_m69)s, %(ebitda_m69)s), (%(subsidiary_id_m70)s, %(period_m70)s, %(revenue_m70)s, %(ebitda_m70)s), (%(subsidiary_id_m71)s, %(period_m71)s, %(revenue_m71)s, %(ebitda_m71)s), (%(subsidiary_id_m72)s, %(period_m72)s, %(revenue_m72)s, %(ebitda_m72)s), (%(subsidiary_id_m73)s, %(period_m73)s, %(revenue_m73)s, %(ebitda_m73)s), (%(subsidiary_id_m74)s, %(period_m74)s, %(revenue_m74)s, %(ebitda_m74)s), (%(subsidiary_id_m75)s, %(period_m75)s, %(revenue_m75)s, %(ebitda_m75)s), (%(subsidiary_id_m76)s, %(period_m76)s, %(revenue_m76)s, %(ebitda_m76)s), (%(subsidiary_id_m77)s, %(period_m77)s, %(revenue_m77)s, %(ebitda_m77)s), (%(subsidiary_id_m78)s, %(period_m78)s, %(revenue_m78)s, %(ebitda_m78)s), (%(subsidiary_id_m79)s, %(period_m79)s, %(revenue_m79)s, %(ebitda_m79)s), (%(subsidiary_id_m80)s, %(period_m80)s, %(revenue_m80)s, %(ebitda_m80)s), (%(subsidiary_id_m81)s, %(period_m81)s, %(revenue_m81)s, %(ebitda_m81)s), (%(subsidiary_id_m82)s, %(period_m82)s, %(revenue_m82)s, %(ebitda_m82)s), (%(subsidiary_id_m83)s, %(period_m83)s, %(revenue_m83)s, %(ebitda_m83)s), (%(subsidiary_id_m84)s, %(period_m84)s, %(revenue_m84)s, %(ebitda_m84)s), (%(subsidiary_id_m85)s, %(period_m85)s, %(revenue_m85)s, %(ebitda_m85)s), (%(subsidiary_id_m86)s, %(period_m86)s, %(revenue_m86)s, %(ebitda_m86)s), (%(subsidiary_id_m87)s, %(period_m87)s, %(revenue_m87)s, %(ebitda_m87)s), (%(subsidiary_id_m88)s, %(period_m88)s, %(revenue_m88)s, %(ebitda_m88)s), (%(subsidiary_id_m89)s, %(period_m89)s, %(revenue_m89)s, %(ebitda_m89)s), (%(subsidiary_id_m90)s, %(period_m90)s, %(revenue_m90)s, %(ebitda_m90)s), (%(subsidiary_id_m91)s, %(period_m91)s, %(revenue_m91)s, %(ebitda_m91)s), (%(subsidiary_id_m92)s, %(period_m92)s, %(revenue_m92)s, %(ebitda_m92)s), (%(subsidiary_id_m93)s, %(period_m93)s, %(revenue_m93)s, %(ebitda_m93)s), (%(subsidiary_id_m94)s, %(period_m94)s, %(revenue_m94)s, %(ebitda_m94)s), (%(subsidiary_id_m95)s, %(period_m95)s, %(revenue_m95)s, %(ebitda_m95)s), (%(subsidiary_id_m96)s, %(period_m96)s, %(revenue_m96)s, %(ebitda_m96)s), (%(subsidiary_id_m97)s, %(period_m97)s, %(revenue_m97)s, %(ebitda_m97)s), (%(subsidiary_id_m98)s, %(period_m98)s, %(revenue_m98)s, %(ebitda_m98)s), (%(subsidiary_id_m99)s, %(period_m99)s, %(revenue_m99)s, %(ebitda_m99)s), (%(subsidiary_id_m100)s, %(period_m100)s, %(revenue_m100)s, %(ebitda_m100)s), (%(subsidiary_id_m101)s, %(period_m101)s, %(revenue_m101)s, %(ebitda_m101)s), (%(subsidiary_id_m102)s, %(period_m102)s, %(revenue_m102)s, %(ebitda_m102)s), (%(subsidiary_id_m103)s, %(period_m103)s, %(revenue_m103)s, %(ebitda_m103)s), (%(subsidiary_id_m104)s, %(period_m104)s, %(revenue_m104)s, %(ebitda_m104)s), (%(subsidiary_id_m105)s, %(period_m105)s, %(revenue_m105)s, %(ebitda_m105)s), (%(subsidiary_id_m106)s, %(period_m106)s, %(revenue_m106)s, %(ebitda_m106)s), (%(subsidiary_id_m107)s, %(period_m107)s, %(revenue_m107)s, %(ebitda_m107)s), (%(subsidiary_id_m108)s, %(period_m108)s, %(revenue_m108)s, %(ebitda_m108)s), (%(subsidiary_id_m109)s, %(period_m109)s, %(revenue_m109)s, %(ebitda_m109)s), (%(subsidiary_id_m110)s, %(period_m110)s, %(revenue_m110)s, %(ebitda_m110)s), (%(subsidiary_id_m111)s, %(period_m111)s, %(revenue_m111)s, %(ebitda_m111)s), (%(subsidiary_id_m112)s, %(period_m112)s, %(revenue_m112)s, %(ebitda_m112)s), (%(subsidiary_id_m113)s, %(period_m113)s, %(revenue_m113)s, %(ebitda_m113)s), (%(subsidiary_id_m114)s, %(period_m114)s, %(revenue_m114)s, %(ebitda_m114)s), (%(subsidiary_id_m115)s, %(period_m115)s, %(revenue_m115)s, %(ebitda_m115)s), (%(subsidiary_id_m116)s, %(period_m116)s, %(revenue_m116)s, %(ebitda_m116)s), (%(subsidiary_id_m117)s, %(period_m117)s, %(revenue_m117)s, %(ebitda_m117)s), (%(subsidiary_id_m118)s, %(period_m118)s, %(revenue_m118)s, %(ebitda_m118)s), (%(subsidiary_id_m119)s, %(period_m119)s, %(revenue_m119)s, %(ebitda_m119)s), (%(subsidiary_id_m120)s, %(period_m120)s, %(revenue_m120)s, %(ebitda_m120)s), (%(subsidiary_id_m121)s, %(period_m121)s, %(revenue_m121)s, %(ebitda_m121)s), (%(subsidiary_id_m122)s, %(period_m122)s, %(revenue_m122)s, %(ebitda_m122)s), (%(subsidiary_id_m123)s, %(period_m123)s, %(revenue_m123)s, %(ebitda_m123)s), (%(subsidiary_id_m124)s, %(period_m124)s, %(revenue_m124)s, %(ebitda_m124)s), (%(subsidiary_id_m125)s, %(period_m125)s, %(revenue_m125)s, %(ebitda_m125)s), (%(subsidiary_id_m126)s, %(period_m126)s, %(revenue_m126)s, %(ebitda_m126)s), (%(subsidiary_id_m127)s, %(period_m127)s, %(revenue_m127)s, %(ebitda_m127)s), (%(subsidiary_id_m128)s, %(period_m128)s, %(revenue_m128)s, %(ebitda_m128)s), (%(subsidiary_id_m129)s, %(period_m129)s, %(revenue_m129)s, %(ebitda_m129)s), (%(subsidiary_id_m130)s, %(period_m130)s, %(revenue_m130)s, %(ebitda_m130)s), (%(subsidiary_id_m131)s, %(period_m131)s, %(revenue_m131)s, %(ebitda_m131)s), (%(subsidiary_id_m132)s, %(period_m132)s, %(revenue_m132)s, %(ebitda_m132)s), (%(subsidiary_id_m133)s, %(period_m133)s, %(revenue_m133)s, %(ebitda_m133)s), (%(subsidiary_id_m134)s, %(period_m134)s, %(revenue_m134)s, %(ebitda_m134)s), (%(subsidiary_id_m135)s, %(period_m135)s, %(revenue_m135)s, %(ebitda_m135)s), (%(subsidiary_id_m136)s, %(period_m136)s, %(revenue_m136)s, %(ebitda_m136)s), (%(subsidiary_id_m137)s, %(period_m137)s, %(revenue_m137)s, %(ebitda_m137)s), (%(subsidiary_id_m138)s, %(period_m138)s, %(revenue_m138)s, %(ebitda_m138)s), (%(subsidiary_id_m139)s, %(period_m139)s, %(revenue_m139)s, %(ebitda_m139)s), (%(subsidiary_id_m140)s, %(period_m140)s, %(revenue_m140)s, %(ebitda_m140)s), (%(subsidiary_id_m141)s, %(period_m141)s, %(revenue_m141)s, %(ebitda_m141)s), (%(subsidiary_id_m142)s, %(period_m142)s, %(revenue_m142)s, %(ebitda_m142)s)]
+[parameters: {'subsidiary_id_m0': 1, 'period_m0': '01/04/2011', 'revenue_m0': 43458991.19, 'ebitda_m0': 4345899.119, 'subsidiary_id_m1': 1, 'period_m1': '01/06/2012', 'revenue_m1': 48281649.72, 'ebitda_m1': 4828164.972, 'subsidiary_id_m2': 1, 'period_m2': '01/07/2011', 'revenue_m2': 47578519.5, 'ebitda_m2': 4757851.95, 'subsidiary_id_m3': 1, 'period_m3': '01/10/2010', 'revenue_m3': 42239875.87, 'ebitda_m3': 4223987.587, 'subsidiary_id_m4': 1, 'period_m4': '02/03/2012', 'revenue_m4': 46861034.97, 'ebitda_m4': 4686103.497, 'subsidiary_id_m5': 1, 'period_m5': '02/04/2010', 'revenue_m5': 50423831.26, 'ebitda_m5': 5042383.126, 'subsidiary_id_m6': 1, 'period_m6': '02/07/2010', 'revenue_m6': 48917484.5, 'ebitda_m6': 4891748.45, 'subsidiary_id_m7': 1, 'period_m7': '02/09/2011', 'revenue_m7': 45376623.27, 'ebitda_m7': 4537662.3270000005, 'subsidiary_id_m8': 1, 'period_m8': '02/12/2011', 'revenue_m8': 49390556.49, 'ebitda_m8': 4939055.649, 'subsidiary_id_m9': 1, 'period_m9': '03/02/2012', 'revenue_m9': 46085608.09, 'ebitda_m9': 4608560.809, 'subsidiary_id_m10': 1, 'period_m10': '03/06/2011', 'revenue_m10': 48771994.18, 'ebitda_m10': 4877199.4180000005, 'subsidiary_id_m11': 1, 'period_m11': '03/08/2012', 'revenue_m11': 47485899.56, 'ebitda_m11': 4748589.956, 'subsidiary_id_m12': 1, 'period_m12': '03/09/2010' ... 472 parameters truncated ... 'revenue_m130': 43734899.4, 'ebitda_m130': 4373489.94, 'subsidiary_id_m131': 1, 'period_m131': '28/10/2011', 'revenue_m131': 45855821.05, 'ebitda_m131': 4585582.1049999995, 'subsidiary_id_m132': 1, 'period_m132': '29/04/2011', 'revenue_m132': 43530032.78, 'ebitda_m132': 4353003.278, 'subsidiary_id_m133': 1, 'period_m133': '29/06/2012', 'revenue_m133': 46597112.12, 'ebitda_m133': 4659711.212, 'subsidiary_id_m134': 1, 'period_m134': '29/07/2011', 'revenue_m134': 43683274.28, 'ebitda_m134': 4368327.428, 'subsidiary_id_m135': 1, 'period_m135': '29/10/2010', 'revenue_m135': 43602830.95, 'ebitda_m135': 4360283.095000001, 'subsidiary_id_m136': 1, 'period_m136': '30/03/2012', 'revenue_m136': 45272862.02, 'ebitda_m136': 4527286.2020000005, 'subsidiary_id_m137': 1, 'period_m137': '30/04/2010', 'revenue_m137': 43705126.71, 'ebitda_m137': 4370512.671, 'subsidiary_id_m138': 1, 'period_m138': '30/07/2010', 'revenue_m138': 44630363.42, 'ebitda_m138': 4463036.342, 'subsidiary_id_m139': 1, 'period_m139': '30/09/2011', 'revenue_m139': 42195830.81, 'ebitda_m139': 4219583.081, 'subsidiary_id_m140': 1, 'period_m140': '30/12/2011', 'revenue_m140': 46042461.04, 'ebitda_m140': 4604246.104, 'subsidiary_id_m141': 1, 'period_m141': '31/08/2012', 'revenue_m141': 47159639.43, 'ebitda_m141': 4715963.943, 'subsidiary_id_m142': 1, 'period_m142': '31/12/2010', 'revenue_m142': 40432519.0, 'ebitda_m142': 4043251.9000000004}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+

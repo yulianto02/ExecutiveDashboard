@@ -1,0 +1,46 @@
+version: '3.8'
+
+volumes:
+  postgres_data:  # ← declare named volume
+
+networks:
+  danantara-net:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: holding_co
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: securepass123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # ← persist data
+      - ./init:/docker-entrypoint-initdb.d      # init scripts on first start only
+    networks:
+      - danantara-net
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@holding.com
+      PGADMIN_DEFAULT_PASSWORD: securepass123
+    ports:
+      - "5050:80"
+    networks:
+      - danantara-net
+
+  metabase:
+    image: metabase/metabase:v0.50.10
+    container_name: metabase
+    ports:
+      - "3000:3000"
+    environment:
+      MB_JETTY_PORT: 3000
+    networks:
+      - danantara-net
+    depends_on:
+      - postgres
+    restart: unless-stopped

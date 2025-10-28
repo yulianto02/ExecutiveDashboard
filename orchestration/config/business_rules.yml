@@ -1,0 +1,12 @@
+# Industry-specific assumptions
+margins:
+  retail: 0.10
+  hospitality: 0.25
+  manufacturing: 0.20
+  logistics: 0.15
+  cpg_sap: 0.18
+
+# Operational assumptions
+assumptions:
+  hotel_room_capacity: 100
+  manufacturing_shift_hours: 8

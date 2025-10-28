@@ -1,0 +1,61 @@
+# Ignore local environment variable files
+.env
+dashboard_env/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# dbt
+dbt/danantara_dwh/logs/
+dbt/danantara_dwh/target/
+
+# Metabase (if you ever add local files)
+metabase/
+
+# Data (raw files should NOT be committed — use Kaggle download script instead)
+data/raw/
+
+# PostgreSQL init (if it contains secrets — yours doesn’t, so we’ll keep 01_schema.sql)
+# But ignore auto-generated files
+db/init/*~
+db/init/*.bak
+
+# Prefect (local DB)
+.prefect/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Cursor/               # if Cursor creates local metadata
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
