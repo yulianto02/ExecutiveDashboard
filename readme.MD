@@ -1,4 +1,4 @@
-# Danantara Holding Company Executive Dashboard
+# Holding Company Executive Dashboard
 
 This project simulates a **centralized executive dashboard** for a holding company with multiple subsidiaries across diverse industries. It aggregates **financial** and **operational KPIs** from simulated subsidiary data into a single PostgreSQL data warehouse, then visualizes them via a professional BI tool.
 
